@@ -414,11 +414,16 @@ Built and tested on Omarchy 4.6.3 / Hyprland 0.57.2 with:
   and MultiPlatform (`0x4531`) reads were also exercised live; switching the
   MX Mechanical Mini between its Mac and Windows/Linux host platforms was
   verified by read-back and then restored to its original Mac mode.
-- An MX Keys full-size / MX Keys Mini was not physically present during
-  testing; their receiver/Bluetooth hardware shares the same feature
-  implementations (Backlight2, Fn inversion, MultiPlatform, reprog controls
-  and battery), with model differences handled by capability flags and
-  firmware-version fallbacks.
+- Full-size **MX Keys Wireless Keyboard** connected directly over Bluetooth
+  (BLE via `uhid`, index `0xFF`) was exercised live: 50% battery, full-size
+  layout, Backlight2, Fn inversion (`0x40A3`), MultiPlatform in Mac mode, Lock
+  Key State and 22 remappable keys; its keyboard page was verified in the
+  panel alongside the three receiver/Bluetooth devices.
+- An MX Keys Mini (and other MX keyboard models not listed above) was not
+  physically present during testing; their receiver/Bluetooth hardware shares
+  the same feature implementations (Backlight2, Fn inversion, MultiPlatform,
+  reprog controls and battery), with model differences handled by capability
+  flags and firmware-version fallbacks.
 - 104 unit tests cover config validation, gesture logic (including the live
   indicator offset, reversible zone selection, tap-only gesture maps, unmapped
   hold/drag fallbacks and click-jolt filtering), per-monitor workspace slot

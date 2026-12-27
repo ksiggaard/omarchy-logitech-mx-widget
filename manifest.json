@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "ksiggaard.logitech-mx-widget",
   "name": "Logitech MX Widget",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "author": "ksiggaard",
   "license": "GPL-3.0-or-later",
   "description": "Scroll, thumb-wheel, gesture, button and keyboard control for Logitech MX mice and keyboards, built for Omarchy.",
