@@ -1,0 +1,15 @@
+# Mouse Master: let the active local session talk HID++ to Logitech mice and
+# keyboards over a USB receiver (Bolt / Unifying) or Bluetooth.
+#
+# Bluetooth BLE HID devices are exposed through uhid with a synthetic
+# 0005:0000:0000 HID id, so match the HID bus as well as the USB vendor.
+# Installed by the plugin's "Grant access" button through pkexec.
+ACTION=="remove", GOTO="mouse_master_end"
+SUBSYSTEM!="hidraw", GOTO="mouse_master_end"
+ATTRS{idVendor}=="046d", GOTO="mouse_master_apply"
+ATTRS{id/bustype}=="0005", GOTO="mouse_master_apply"
+KERNELS=="0005:046D:*", GOTO="mouse_master_apply"
+GOTO="mouse_master_end"
+LABEL="mouse_master_apply"
+TAG+="uaccess"
+LABEL="mouse_master_end"
