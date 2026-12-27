@@ -327,6 +327,7 @@ bin/logitech-mx-widget snapshot          # config + daemon state + action catalo
 bin/logitech-mx-widget status            # daemon state (JSON)
 bin/logitech-mx-widget probe             # every connected mouse/keyboard, features, live state
 bin/logitech-mx-widget rescan --wait     # ask the daemon to rescan receivers/Bluetooth now
+bin/logitech-mx-widget install-skill     # link the AI agent skill into ~/.agents/skills
 bin/logitech-mx-widget doctor            # rule, config, daemon, devices and command checks
 bin/logitech-mx-widget watch 10          # live mouse button/movement/thumb-wheel events
 bin/logitech-mx-widget watch 10 --keyboard
@@ -342,6 +343,25 @@ bin/logitech-mx-widget set keyboard.bindings.0x010A null
 bin/logitech-mx-widget reset
 bin/logitech-mx-widget daemon -v
 ```
+
+## AI agents
+
+The plugin ships an Omarchy agent skill at
+`skills/logitech-mx-widget/SKILL.md` so coding agents can inspect and configure
+devices through the validated CLI without opening the panel or editing JSON by
+hand. Install the skill into the user's agent skill directory:
+
+```bash
+bin/logitech-mx-widget install-skill
+# links ~/.agents/skills/logitech-mx-widget ->
+#        ~/.config/omarchy/plugins/ksiggaard.logitech-mx-widget/skills/logitech-mx-widget
+```
+
+The skill documents `status`, `snapshot`, `set`, `rescan --wait`, `doctor`,
+action ids, control/key mappings, keyboard settings and safety rules. Agents
+should use `bin/logitech-mx-widget set <path> <json-value>` and read back the
+snapshot rather than editing config files directly; the daemon applies validated
+changes immediately.
 
 From the panel or IPC:
 

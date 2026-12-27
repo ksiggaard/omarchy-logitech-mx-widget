@@ -36,8 +36,9 @@ from logitechmx.device import (
     open_discovered,
 )
 
-APP_VERSION = "1.7.2"
+APP_VERSION = "1.8.0"
 PLUGIN_ROOT = Path(__file__).resolve().parents[2]
+SKILL_SOURCE = PLUGIN_ROOT / "skills" / "logitech-mx-widget"
 RULE_SOURCE = PLUGIN_ROOT / "assets" / "70-logitech-mx-widget.rules"
 RULE_TARGET = Path("/etc/udev/rules.d/70-logitech-mx-widget.rules")
 RULE_LEGACY = Path("/etc/udev/rules.d/70-mouse-master.rules")
@@ -199,6 +200,27 @@ def cmd_reset(_args) -> int:
     except (ConfigError, OSError) as exc:
         return _fail(f"could not reset config: {exc}")
     _print_json(build_snapshot())
+    return 0
+
+
+def cmd_install_skill(_args) -> int:
+    source = SKILL_SOURCE
+    if not (source / "SKILL.md").is_file():
+        return _fail(f"packaged skill not found: {source}")
+    target = Path.home() / ".agents" / "skills" / "logitech-mx-widget"
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if target.is_symlink():
+            if target.resolve() == source.resolve():
+                print(f"agent skill already installed: {target} -> {source}")
+                return 0
+            target.unlink()
+        elif target.exists():
+            return _fail(f"{target} already exists and is not a symlink; remove it first")
+        os.symlink(source, target)
+    except OSError as exc:
+        return _fail(f"could not install agent skill at {target}: {exc}")
+    print(f"installed agent skill: {target} -> {source}")
     return 0
 
 
@@ -470,6 +492,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_daemon)
     sub.add_parser("install-udev", help="install the hidraw access rule (root)").set_defaults(func=cmd_install_udev)
     sub.add_parser("probe", help="describe connected mice and keyboards").set_defaults(func=cmd_probe)
+    sub.add_parser("install-skill", help="link the AI agent skill into ~/.agents/skills").set_defaults(func=cmd_install_skill)
     p = sub.add_parser("rescan", help="ask the daemon to check for devices now")
     p.add_argument("--wait", action="store_true", help="wait until the scan finishes")
     p.set_defaults(func=cmd_rescan)
