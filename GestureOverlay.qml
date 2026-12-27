@@ -15,7 +15,7 @@ import "Model.js" as Model
 Item {
   id: root
 
-  readonly property string statePath: (Quickshell.env("HOME") || "") + "/.local/state/mouse-master/gesture.json"
+  readonly property string statePath: (Quickshell.env("HOME") || "") + "/.local/state/logitech-mx-widget/gesture.json"
   readonly property color foreground: Color.foreground !== undefined ? Color.foreground : "#cacccc"
   readonly property color background: Color.background !== undefined ? Color.background : "#101315"
   readonly property color accentColor: Color.accent !== undefined ? Color.accent : "#cacccc"
@@ -289,7 +289,7 @@ Item {
       anchors { top: true; bottom: true; left: true; right: true }
       color: "transparent"
       exclusionMode: ExclusionMode.Ignore
-      WlrLayershell.namespace: "kasper-mouse-master-gesture"
+      WlrLayershell.namespace: "kasper-logitech-mx-widget-gesture"
       WlrLayershell.layer: WlrLayer.Overlay
       WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
       mask: Region {}

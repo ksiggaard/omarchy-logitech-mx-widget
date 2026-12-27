@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from mousemaster.hidpp.features.backlight import (
+from logitechmx.hidpp.features.backlight import (
     MODE_AUTO,
     MODE_NONE,
     MODE_PERMANENT_MANUAL,

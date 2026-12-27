@@ -10,26 +10,26 @@ from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path
 
-from mousemaster import keyboard as keyboard_domain
-from mousemaster.hidpp.constants import FeatureID
-from mousemaster.hidpp.device import Hidpp20Device, HidppError, NoResponse
-from mousemaster.hidpp.features.battery import UnifiedBattery
-from mousemaster.hidpp.features.battery_status import BatteryStatus as LegacyBattery
-from mousemaster.hidpp.features.backlight import Backlight2
-from mousemaster.hidpp.features.controls import ReprogControls
-from mousemaster.hidpp.features.fn_inversion import FnInversion
-from mousemaster.hidpp.features.haptic import Haptic
-from mousemaster.hidpp.features.info import DeviceFriendlyName, DeviceName, DeviceType
-from mousemaster.hidpp.features.lock_keys import LockKeyState
-from mousemaster.hidpp.features.multi_platform import SUPPORTED_MODES, MultiPlatform
-from mousemaster.hidpp.features.scroll import (
+from logitechmx import keyboard as keyboard_domain
+from logitechmx.hidpp.constants import FeatureID
+from logitechmx.hidpp.device import Hidpp20Device, HidppError, NoResponse
+from logitechmx.hidpp.features.battery import UnifiedBattery
+from logitechmx.hidpp.features.battery_status import BatteryStatus as LegacyBattery
+from logitechmx.hidpp.features.backlight import Backlight2
+from logitechmx.hidpp.features.controls import ReprogControls
+from logitechmx.hidpp.features.fn_inversion import FnInversion
+from logitechmx.hidpp.features.haptic import Haptic
+from logitechmx.hidpp.features.info import DeviceFriendlyName, DeviceName, DeviceType
+from logitechmx.hidpp.features.lock_keys import LockKeyState
+from logitechmx.hidpp.features.multi_platform import SUPPORTED_MODES, MultiPlatform
+from logitechmx.hidpp.features.scroll import (
     ClassicSmartShift,
     HiResWheel,
     SmartShift,
     ThumbWheel,
     WheelMode,
 )
-from mousemaster.hidpp.transport import HidrawTransport, HidrawNode, discover_nodes
+from logitechmx.hidpp.transport import HidrawTransport, HidrawNode, discover_nodes
 
 logger = logging.getLogger(__name__)
 

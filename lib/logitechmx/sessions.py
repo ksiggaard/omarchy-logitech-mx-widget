@@ -6,30 +6,30 @@ from __future__ import annotations
 import logging
 import time
 
-from mousemaster import keyboard as keyboard_domain
-from mousemaster.config import CONTROL_BY_CID, CONTROL_BY_KEY, gesture_thresholds
-from mousemaster.daemon_support import DetentCounter
-from mousemaster.device import (
+from logitechmx import keyboard as keyboard_domain
+from logitechmx.config import CONTROL_BY_CID, CONTROL_BY_KEY, gesture_thresholds
+from logitechmx.daemon_support import DetentCounter
+from logitechmx.device import (
     DiscoveredDevice,
     KeyboardDevice,
     MouseDevice,
     open_discovered,
 )
-from mousemaster.gestures import (
+from logitechmx.gestures import (
     Feedback,
     Gesture,
     GestureRecognizer,
     GestureThresholds,
     Recognized,
 )
-from mousemaster.hidpp.constants import FeatureID
-from mousemaster.hidpp.device import HidppError, NoResponse
-from mousemaster.hidpp.features.controls import ControlExtraFlag, ControlFlag
-from mousemaster.hidpp.features.fn_inversion import LEGACY as FN_LEGACY
-from mousemaster.hidpp.features.fn_inversion import MULTI_HOST as FN_MULTI_HOST
-from mousemaster.hidpp.features.fn_inversion import WITH_DEFAULT as FN_WITH_DEFAULT
-from mousemaster.hidpp.features.haptic import Waveform
-from mousemaster.hidpp.notifications import (
+from logitechmx.hidpp.constants import FeatureID
+from logitechmx.hidpp.device import HidppError, NoResponse
+from logitechmx.hidpp.features.controls import ControlExtraFlag, ControlFlag
+from logitechmx.hidpp.features.fn_inversion import LEGACY as FN_LEGACY
+from logitechmx.hidpp.features.fn_inversion import MULTI_HOST as FN_MULTI_HOST
+from logitechmx.hidpp.features.fn_inversion import WITH_DEFAULT as FN_WITH_DEFAULT
+from logitechmx.hidpp.features.haptic import Waveform
+from logitechmx.hidpp.notifications import (
     Notification,
     NotificationListener,
     ThumbWheelEvent,

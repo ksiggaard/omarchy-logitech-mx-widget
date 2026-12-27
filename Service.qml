@@ -2,9 +2,9 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// Headless half of Mouse Master. The shell mounts it whenever the plugin is
+// Headless half of Logitech MX Widget. The shell mounts it whenever the plugin is
 // enabled, so the HID++ daemon lives exactly as long as the shell session.
-// The daemon itself rotates its log under ~/.local/state/mouse-master.
+// The daemon itself rotates its log under ~/.local/state/logitech-mx-widget.
 Item {
   id: service
 
@@ -12,7 +12,7 @@ Item {
   property var shell: null
   property var manifest: null
 
-  readonly property string binPath: String(Qt.resolvedUrl("bin/mouse-master")).replace(/^file:\/\//, "")
+  readonly property string binPath: String(Qt.resolvedUrl("bin/logitech-mx-widget")).replace(/^file:\/\//, "")
 
   property bool stopping: false
 
@@ -29,12 +29,12 @@ Item {
     running: false
     stdout: SplitParser {
       onRead: function(line) {
-        if (line) console.log("mouse-master: " + line)
+        if (line) console.log("logitech-mx-widget: " + line)
       }
     }
     stderr: SplitParser {
       onRead: function(line) {
-        if (line) console.warn("mouse-master: " + line)
+        if (line) console.warn("logitech-mx-widget: " + line)
       }
     }
     onExited: function(exitCode) {

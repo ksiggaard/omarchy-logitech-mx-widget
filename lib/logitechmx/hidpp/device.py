@@ -17,7 +17,7 @@ import time
 from collections import deque
 from dataclasses import dataclass
 
-from mousemaster.hidpp.constants import (
+from logitechmx.hidpp.constants import (
     ERROR_FEATURE_INDEX,
     ERROR_SUB_ID_HIDPP10,
     REPORT_SIZE,
@@ -28,7 +28,7 @@ from mousemaster.hidpp.constants import (
     Hidpp20Error,
     ReportType,
 )
-from mousemaster.hidpp.transport import HidrawTransport
+from logitechmx.hidpp.transport import HidrawTransport
 
 logger = logging.getLogger(__name__)
 

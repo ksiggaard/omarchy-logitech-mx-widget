@@ -6,15 +6,15 @@ import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
-// Bar half of Mouse Master. It only reads the daemon's state file and opens
+// Bar half of Logitech MX Widget. It only reads the daemon's state file and opens
 // the panel; configuring the mouse and running the HID++ loop belong to the
 // helper and to Service.qml.
 BarWidget {
   id: root
-  moduleName: "kasper.mouse-master"
+  moduleName: "ksiggaard.logitech-mx-widget"
 
   readonly property string home: Quickshell.env("HOME") || ""
-  readonly property string statePath: home + "/.local/state/mouse-master/state.json"
+  readonly property string statePath: home + "/.local/state/logitech-mx-widget/state.json"
 
   property var deviceState: Model.emptyState()
   property bool opened: panelLoader.item ? panelLoader.item.opened === true : false
@@ -118,7 +118,7 @@ BarWidget {
   implicitHeight: button.implicitHeight
 
   IpcHandler {
-    target: "kasper.mouse-master"
+    target: "ksiggaard.logitech-mx-widget"
 
     function refresh(): void { root.refresh() }
     function open(): void { root.open() }
@@ -127,8 +127,8 @@ BarWidget {
     function hide(): void { root.close() }
     function toggle(): void { root.toggle() }
     // Panel helpers, handy for keyboard users and scripts:
-    //   omarchy-shell kasper.mouse-master select actions_ring
-    //   omarchy-shell kasper.mouse-master scroll 5
+    //   omarchy-shell ksiggaard.logitech-mx-widget select actions_ring
+    //   omarchy-shell ksiggaard.logitech-mx-widget scroll 5
     function select(control: string): void {
       if (panelLoader.item && panelLoader.item.selectControl) panelLoader.item.selectControl(control)
     }

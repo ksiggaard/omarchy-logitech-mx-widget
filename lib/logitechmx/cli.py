@@ -13,8 +13,8 @@ import sys
 import time
 from pathlib import Path
 
-from mousemaster import keyboard as keyboard_domain
-from mousemaster.config import (
+from logitechmx import keyboard as keyboard_domain
+from logitechmx.config import (
     ACTION_CATALOG,
     CONTROLS,
     GESTURE_KEYS,
@@ -28,7 +28,7 @@ from mousemaster.config import (
     set_config_value,
     state_path,
 )
-from mousemaster.device import (
+from logitechmx.device import (
     Inventory,
     KeyboardDevice,
     MouseDevice,
@@ -38,8 +38,17 @@ from mousemaster.device import (
 
 APP_VERSION = "1.7.0"
 PLUGIN_ROOT = Path(__file__).resolve().parents[2]
-RULE_SOURCE = PLUGIN_ROOT / "assets" / "70-mouse-master.rules"
-RULE_TARGET = Path("/etc/udev/rules.d/70-mouse-master.rules")
+RULE_SOURCE = PLUGIN_ROOT / "assets" / "70-logitech-mx-widget.rules"
+RULE_TARGET = Path("/etc/udev/rules.d/70-logitech-mx-widget.rules")
+RULE_LEGACY = Path("/etc/udev/rules.d/70-mouse-master.rules")
+
+
+def _installed_rule() -> Path | None:
+    if RULE_TARGET.exists():
+        return RULE_TARGET
+    if RULE_LEGACY.exists():
+        return RULE_LEGACY
+    return None
 MAX_STATE_BYTES = 256 * 1024
 
 
@@ -202,7 +211,7 @@ def cmd_rescan(args) -> int:
         except (OSError, ValueError):
             pid = 0
     if not _pid_alive(pid):
-        return _fail("Mouse Master daemon is not running")
+        return _fail("Logitech MX Widget daemon is not running")
     before = int(state.get("lastScanAt", 0) or 0)
     try:
         os.kill(pid, signal.SIGUSR1)
@@ -227,7 +236,7 @@ def cmd_rescan(args) -> int:
 
 
 def cmd_daemon(args) -> int:
-    from mousemaster.daemon import Daemon, configure_logging
+    from logitechmx.daemon import Daemon, configure_logging
 
     configure_logging(args.verbose)
     return Daemon().run()
@@ -240,11 +249,15 @@ def cmd_install_udev(_args) -> int:
         content = RULE_SOURCE.read_text(encoding="utf-8")
     except OSError as exc:
         return _fail(f"Could not read the packaged udev rule: {exc}")
-    if not content.startswith("# Mouse Master:") or len(content) > 4096:
+    if not content.startswith("# Logitech MX Widget:") or len(content) > 4096:
         return _fail("The packaged udev rule looks wrong; refusing to install it.")
     try:
         RULE_TARGET.write_text(content, encoding="utf-8")
         os.chmod(RULE_TARGET, 0o644)
+        try:
+            RULE_LEGACY.unlink(missing_ok=True)
+        except OSError:
+            pass
     except OSError as exc:
         return _fail(f"Could not write {RULE_TARGET}: {exc}")
 
@@ -258,7 +271,7 @@ def cmd_install_udev(_args) -> int:
             subprocess.run(argv, check=False, timeout=10, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
         except (OSError, subprocess.TimeoutExpired) as exc:
             sys.stderr.write(f"udev step failed: {exc}\n")
-    print("Mouse Master access rule installed for USB receivers and Bluetooth. If a device is still not found, unplug and replug its receiver or reconnect Bluetooth.")
+    print("Logitech MX Widget access rule installed for USB receivers and Bluetooth. If a device is still not found, unplug and replug its receiver or reconnect Bluetooth.")
     return 0
 
 
@@ -377,7 +390,7 @@ def cmd_watch(args) -> int:
         print(f"# watching {device.name} ({candidates[0].key})", flush=True)
     started = time.monotonic()
     try:
-        from mousemaster.hidpp.notifications import NotificationListener
+        from logitechmx.hidpp.notifications import NotificationListener
 
         listener = NotificationListener(device.hidpp)
         while args.seconds <= 0 or time.monotonic() - started < args.seconds:
@@ -419,8 +432,8 @@ def cmd_doctor(_args) -> int:
             ok = False
         prints.append(("ok   " if good else "FAIL ") + text)
 
-    rule_installed = RULE_TARGET.exists()
-    line(rule_installed, f"udev rule: {RULE_TARGET}" if rule_installed else "udev rule is not installed (panel: Grant access)")
+    rule_path = _installed_rule()
+    line(rule_path is not None, f"udev rule: {rule_path or RULE_TARGET}" if rule_path else "udev rule is not installed (panel: Grant access)")
     try:
         load_config()
         line(True, f"config: {config_path()}")
@@ -442,7 +455,7 @@ def cmd_doctor(_args) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="mouse-master", description="Mouse Master for Omarchy")
+    parser = argparse.ArgumentParser(prog="logitech-mx-widget", description="Logitech MX Widget for Omarchy")
     sub = parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("snapshot", help="print config, daemon state and catalog as JSON").set_defaults(func=cmd_snapshot)

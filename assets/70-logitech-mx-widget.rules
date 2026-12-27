@@ -1,0 +1,15 @@
+# Logitech MX Widget: let the active local session talk HID++ to Logitech mice and
+# keyboards over a USB receiver (Bolt / Unifying) or Bluetooth.
+#
+# Bluetooth BLE HID devices are exposed through uhid with a synthetic
+# 0005:0000:0000 HID id, so match the HID bus as well as the USB vendor.
+# Installed by the plugin's "Grant access" button through pkexec.
+ACTION=="remove", GOTO="logitech_mx_widget_end"
+SUBSYSTEM!="hidraw", GOTO="logitech_mx_widget_end"
+ATTRS{idVendor}=="046d", GOTO="logitech_mx_widget_apply"
+ATTRS{id/bustype}=="0005", GOTO="logitech_mx_widget_apply"
+KERNELS=="0005:046D:*", GOTO="logitech_mx_widget_apply"
+GOTO="logitech_mx_widget_end"
+LABEL="logitech_mx_widget_apply"
+TAG+="uaccess"
+LABEL="logitech_mx_widget_end"

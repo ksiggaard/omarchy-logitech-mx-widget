@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Runs Mouse Master actions through Omarchy and Hyprland."""
+"""Runs Logitech MX Widget actions through Omarchy and Hyprland."""
 
 from __future__ import annotations
 

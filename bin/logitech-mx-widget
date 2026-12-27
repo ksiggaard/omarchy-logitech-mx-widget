@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Entry point for Mouse Master; keeps the plugin's lib/ on sys.path."""
+"""Entry point for Logitech MX Widget; keeps the plugin's lib/ on sys.path."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import sys
 HERE = os.path.dirname(os.path.realpath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "lib"))
 
-from mousemaster.cli import main  # noqa: E402
+from logitechmx.cli import main  # noqa: E402
 
 if __name__ == "__main__":
     sys.exit(main())

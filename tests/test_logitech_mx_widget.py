@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Unit tests for Mouse Master's config, action routing and gesture logic."""
+"""Unit tests for Logitech MX Widget's config, action routing and gesture logic."""
 
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
 
-from mousemaster.actions import ActionRunner
-from mousemaster.config import (
+from logitechmx.actions import ActionRunner
+from logitechmx.config import (
     ACTION_IDS,
     CONTROL_BY_KEY,
     ConfigError,
@@ -20,13 +20,13 @@ from mousemaster.config import (
     normalize_config,
     set_config_value,
 )
-from mousemaster.gestures import (
+from logitechmx.gestures import (
     Feedback,
     Gesture,
     GestureRecognizer,
     GestureThresholds,
 )
-from mousemaster.actions import ActionRunner
+from logitechmx.actions import ActionRunner
 
 
 class ConfigTests(unittest.TestCase):

@@ -1,6 +1,6 @@
 .pragma library
 
-// Shared glyphs, bounds checks and data shaping for Mouse Master. Everything
+// Shared glyphs, bounds checks and data shaping for Logitech MX Widget. Everything
 // the daemon writes or the helper command prints is treated as untrusted text:
 // lengths are capped, control characters are removed, and markup characters
 // are neutralised before anything reaches a Text or a shared tooltip.

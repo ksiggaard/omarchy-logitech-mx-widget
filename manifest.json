@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "id": "kasper.mouse-master",
-  "name": "Mouse Master",
-  "version": "1.7.0",
-  "author": "kasper",
+  "id": "ksiggaard.logitech-mx-widget",
+  "name": "Logitech MX Widget",
+  "version": "1.7.1",
+  "author": "ksiggaard",
   "license": "GPL-3.0-or-later",
-  "description": "Scroll, button, gesture and keyboard control for Logitech MX Master 4, MX Keys and MX Mechanical devices, built for Omarchy.",
+  "description": "Scroll, thumb-wheel, gesture, button and keyboard control for Logitech MX mice and keyboards, built for Omarchy.",
   "kinds": [
     "bar-widget",
     "service"
@@ -15,8 +15,8 @@
     "service": "Service.qml"
   },
   "barWidget": {
-    "displayName": "Mouse Master",
-    "description": "Scroll directions, thumb wheel actions and button/gesture mappings for the Logitech MX Master 4.",
+    "displayName": "Logitech MX Widget",
+    "description": "Scrolling, thumb-wheel actions, button/gesture mappings and keyboard controls for Logitech MX devices.",
     "category": "System",
     "allowMultiple": false,
     "defaultSection": "right"

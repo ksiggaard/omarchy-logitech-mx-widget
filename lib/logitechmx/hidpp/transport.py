@@ -22,7 +22,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from mousemaster.hidpp.constants import (
+from logitechmx.hidpp.constants import (
     LOGITECH_VENDOR_ID,
     REPORT_SIZE,
     ReportType,
@@ -189,7 +189,7 @@ class HidrawTransport:
                 raise TransportError(
                     exc.errno,
                     f"Sem permissão para abrir {self.path}. Instale a regra udev do "
-                    f"Mouse Master and reconnect the device.",
+                    f"Logitech MX Widget and reconnect the device.",
                 ) from exc
             raise TransportError(exc.errno, f"Não foi possível abrir {self.path}: {exc}") from exc
 

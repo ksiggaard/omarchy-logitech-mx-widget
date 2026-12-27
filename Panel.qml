@@ -7,12 +7,12 @@ import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
-// Mouse Master's settings panel. BarWidget owns the daemon snapshot and the
+// Logitech MX Widget's settings panel. BarWidget owns the daemon snapshot and the
 // IPC; this panel edits the config through the helper and mirrors the state
 // file the daemon publishes.
 Panel {
   id: root
-  moduleName: "kasper.mouse-master"
+  moduleName: "ksiggaard.logitech-mx-widget"
 
   property var anchorItem: null
   property var hostWidget: null
@@ -21,7 +21,7 @@ Panel {
   // Mirrored from BarWidget.
   property var deviceState: Model.emptyState()
 
-  readonly property string binPath: String(Qt.resolvedUrl("bin/mouse-master")).replace(/^file:\/\//, "")
+  readonly property string binPath: String(Qt.resolvedUrl("bin/logitech-mx-widget")).replace(/^file:\/\//, "")
   readonly property string pkexecPath: "/usr/bin/pkexec"
 
   property var config: ({})

@@ -3,8 +3,8 @@
 
 from __future__ import annotations
 
-from mousemaster.hidpp.device import Hidpp20Device
-from mousemaster.hidpp.constants import ReportType
+from logitechmx.hidpp.device import Hidpp20Device
+from logitechmx.hidpp.constants import ReportType
 
 
 class Feature:

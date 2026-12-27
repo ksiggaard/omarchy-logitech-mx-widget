@@ -14,11 +14,11 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
 
-from mousemaster.config import default_config, save_config
-from mousemaster.daemon import Daemon
-from mousemaster.daemon_support import DetentCounter
-from mousemaster.gestures import GestureRecognizer
-from mousemaster.sessions import MouseSession
+from logitechmx.config import default_config, save_config
+from logitechmx.daemon import Daemon
+from logitechmx.daemon_support import DetentCounter
+from logitechmx.gestures import GestureRecognizer
+from logitechmx.sessions import MouseSession
 
 
 class FakeWheel:
@@ -196,7 +196,7 @@ class MouseSessionTests(unittest.TestCase):
         self.apply()
         self.assertTrue(self.device.thumbwheel.state.diverted)
         self.assertFalse(self.device.thumbwheel.state.inverted)
-        from mousemaster.hidpp.notifications import ThumbWheelEvent, ThumbWheelStatus
+        from logitechmx.hidpp.notifications import ThumbWheelEvent, ThumbWheelStatus
 
         self.session._handle_thumbwheel(ThumbWheelEvent(delta=3, status=ThumbWheelStatus.ACTIVE))
         self.assertEqual(self.runner.calls, [])
@@ -286,7 +286,7 @@ class MouseSessionTests(unittest.TestCase):
     def test_live_gesture_file_tracks_indicator_and_release(self):
         self.daemon.sessions = {self.session.key: self.session}
         live = Path(self.tmp.name) / "gesture.json"
-        with patch("mousemaster.daemon.gesture_path", return_value=live):
+        with patch("logitechmx.daemon.gesture_path", return_value=live):
             self.daemon.publish_gesture_live()
             self.assertFalse(json.loads(live.read_text())["active"])
             self.apply()
@@ -358,7 +358,7 @@ class MouseSessionTests(unittest.TestCase):
         self.assertEqual(self.runner.calls, [{"id": "workspace_last"}])
 
     def test_swapped_config_puts_gestures_on_the_ring_button(self):
-        from mousemaster.config import set_config_value
+        from logitechmx.config import set_config_value
 
         self.daemon.config = set_config_value(self.daemon.config, "swapGestureRing", True)
         self.apply()
@@ -445,7 +445,7 @@ class ClassicSmartShiftTests(unittest.TestCase):
             raise AssertionError(function)
 
     def test_reads_and_toggles_mx_master_3_smartshift(self):
-        from mousemaster.hidpp.features.scroll import ClassicSmartShift, WheelMode
+        from logitechmx.hidpp.features.scroll import ClassicSmartShift, WheelMode
 
         fake = self.FakeHidpp()
         feature = ClassicSmartShift(fake)
@@ -465,8 +465,8 @@ class ClassicSmartShiftTests(unittest.TestCase):
 
 class DiscoveryTests(unittest.TestCase):
     def test_bluetooth_keyboard_is_probed_at_direct_index(self):
-        from mousemaster import device as device_module
-        from mousemaster.hidpp.features.info import DeviceType
+        from logitechmx import device as device_module
+        from logitechmx.hidpp.features.info import DeviceType
 
         class FakeNode:
             path = Path("/dev/hidraw9")
@@ -515,7 +515,7 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(found.key, "hidraw9:255")
 
     def test_bluetooth_master3_vendor_report_descriptor_is_recognised(self):
-        from mousemaster.hidpp.transport import _hidpp_report_ids
+        from logitechmx.hidpp.transport import _hidpp_report_ids
 
         descriptor = bytes.fromhex(
             "05010906a1018501050719e029e71500250175019508810295067508150026a4000507"
@@ -526,8 +526,8 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(_hidpp_report_ids(descriptor), {0x11})
 
     def test_owned_receiver_slots_are_skipped_on_rescan(self):
-        from mousemaster import device as device_module
-        from mousemaster.hidpp.features.info import DeviceType
+        from logitechmx import device as device_module
+        from logitechmx.hidpp.features.info import DeviceType
 
         class FakeNode:
             path = Path("/dev/hidraw5")

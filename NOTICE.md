@@ -1,9 +1,9 @@
 # Notice
 
-Mouse Master is licensed under GPL-3.0-or-later (see `LICENSE`).
+Logitech MX Widget is licensed under GPL-3.0-or-later (see `LICENSE`).
 
-Its HID++ 2.0 protocol layer under `lib/mousemaster/hidpp/` and the gesture
-recognizer in `lib/mousemaster/gestures.py` are adapted from
+Its HID++ 2.0 protocol layer under `lib/logitechmx/hidpp/` and the gesture
+recognizer in `lib/logitechmx/gestures.py` are adapted from
 [logi-tune-linux](https://github.com/renangraciano/logi-tune-linux) by Renan
 Graciano, also GPL-3.0-or-later. The gesture thresholds were measured on an
 MX Master 4 by that project, and the HID++ feature wrappers for SmartShift,

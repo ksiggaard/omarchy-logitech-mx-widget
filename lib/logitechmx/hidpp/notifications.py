@@ -16,12 +16,12 @@ import enum
 import logging
 from dataclasses import dataclass, field
 
-from mousemaster.hidpp.constants import (
+from logitechmx.hidpp.constants import (
     ERROR_FEATURE_INDEX,
     ERROR_SUB_ID_HIDPP10,
     FeatureID,
 )
-from mousemaster.hidpp.device import Hidpp20Device
+from logitechmx.hidpp.device import Hidpp20Device
 
 logger = logging.getLogger(__name__)
 

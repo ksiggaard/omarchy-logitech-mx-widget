@@ -15,8 +15,8 @@ from __future__ import annotations
 import enum
 from dataclasses import dataclass
 
-from mousemaster.hidpp.constants import FeatureID
-from mousemaster.hidpp.features.base import Feature
+from logitechmx.hidpp.constants import FeatureID
+from logitechmx.hidpp.features.base import Feature
 
 _GET_COUNT = 0x00
 _GET_CID_INFO = 0x01

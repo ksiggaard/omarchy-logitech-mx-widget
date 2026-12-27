@@ -12,8 +12,8 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
 
-from mousemaster import keyboard as kb
-from mousemaster.config import (
+from logitechmx import keyboard as kb
+from logitechmx.config import (
     ConfigError,
     default_config,
     normalize_action,
@@ -21,16 +21,16 @@ from mousemaster.config import (
     save_config,
     set_config_value,
 )
-from mousemaster.daemon import Daemon
-from mousemaster.hidpp.features.backlight import (
+from logitechmx.daemon import Daemon
+from logitechmx.hidpp.features.backlight import (
     MODE_AUTO,
     MODE_PERMANENT_MANUAL,
     BacklightConfig,
     BacklightInfo,
 )
-from mousemaster.hidpp.features.fn_inversion import FnInversion
-from mousemaster.hidpp.notifications import Notification, NotificationListener
-from mousemaster.sessions import KeyboardSession
+from logitechmx.hidpp.features.fn_inversion import FnInversion
+from logitechmx.hidpp.notifications import Notification, NotificationListener
+from logitechmx.sessions import KeyboardSession
 
 
 class KeyboardConfigTests(unittest.TestCase):
@@ -616,7 +616,7 @@ class KeyboardSessionTests(unittest.TestCase):
         self.assertEqual(self.session.diverted_keys, set())
 
     def test_lock_state_and_platform_are_reported(self):
-        from mousemaster.hidpp.features.multi_platform import PlatformOption, PlatformState
+        from logitechmx.hidpp.features.multi_platform import PlatformOption, PlatformState
 
         self.device.lock_keys = object()
         self.device.multiplatform = object()
@@ -651,8 +651,8 @@ class KeyboardSessionTests(unittest.TestCase):
         self.assertTrue(entry["features"]["canSetPlatform"])
 
     def test_notifications_refresh_locks_platform_backlight_and_fn_lock(self):
-        from mousemaster.hidpp.features.multi_platform import PlatformOption, PlatformState
-        from mousemaster.hidpp.features.fn_inversion import FnLockState
+        from logitechmx.hidpp.features.multi_platform import PlatformOption, PlatformState
+        from logitechmx.hidpp.features.fn_inversion import FnLockState
 
         self.device.lock_keys = object()
         self.device.multiplatform = object()
@@ -734,7 +734,7 @@ class FakeLockHidpp:
 
 class LockKeyStateTests(unittest.TestCase):
     def test_lock_bits_follow_hid_led_order(self):
-        from mousemaster.hidpp.features.lock_keys import LockKeyState
+        from logitechmx.hidpp.features.lock_keys import LockKeyState
 
         def read(mask):
             fake = FakeLockHidpp(mask)
@@ -793,7 +793,7 @@ class FakeMultiHidpp:
 
 class MultiPlatformTests(unittest.TestCase):
     def test_reads_descriptors_and_current_mac_mode(self):
-        from mousemaster.hidpp.features.multi_platform import MultiPlatform
+        from logitechmx.hidpp.features.multi_platform import MultiPlatform
 
         fake = FakeMultiHidpp(current=1)
         state = MultiPlatform(fake).read()
@@ -805,7 +805,7 @@ class MultiPlatformTests(unittest.TestCase):
         self.assertEqual([(o.mode, o.platform_index) for o in state.options], [("windows", 0), ("mac", 1)])
 
     def test_switches_host_mode_and_reads_back(self):
-        from mousemaster.hidpp.features.multi_platform import MultiPlatform
+        from logitechmx.hidpp.features.multi_platform import MultiPlatform
 
         fake = FakeMultiHidpp(current=1)
         feature = MultiPlatform(fake)
@@ -818,7 +818,7 @@ class MultiPlatformTests(unittest.TestCase):
         self.assertEqual(fake.current, 1)
 
     def test_read_only_keyboard_rejects_mode_switch(self):
-        from mousemaster.hidpp.features.multi_platform import MultiPlatform
+        from logitechmx.hidpp.features.multi_platform import MultiPlatform
 
         fake = FakeMultiHidpp(can_set=False)
         feature = MultiPlatform(fake)
@@ -827,7 +827,7 @@ class MultiPlatformTests(unittest.TestCase):
             feature.set_mode("windows")
 
     def test_unknown_mode_is_rejected(self):
-        from mousemaster.hidpp.features.multi_platform import MultiPlatform
+        from logitechmx.hidpp.features.multi_platform import MultiPlatform
 
         with self.assertRaises(ValueError):
             MultiPlatform(FakeMultiHidpp()).set_mode("linux")
@@ -883,7 +883,7 @@ class BacklightProtocolTests(unittest.TestCase):
         )
 
     def test_set_config_uses_function_1_and_static_effect_on_v3(self):
-        from mousemaster.hidpp.features.backlight import Backlight2
+        from logitechmx.hidpp.features.backlight import Backlight2
 
         endpoint = FakeBacklightEndpoint(version=3)
         feature = Backlight2(endpoint)
@@ -902,7 +902,7 @@ class BacklightProtocolTests(unittest.TestCase):
         self.assertEqual(payload[1], 0x1D)
 
     def test_clearing_battery_save_and_mode_auto(self):
-        from mousemaster.hidpp.features.backlight import Backlight2
+        from logitechmx.hidpp.features.backlight import Backlight2
 
         endpoint = FakeBacklightEndpoint(version=3)
         feature = Backlight2(endpoint)
@@ -913,7 +913,7 @@ class BacklightProtocolTests(unittest.TestCase):
         self.assertEqual(payload[3], 6)          # stored level preserved
 
     def test_older_backlight_keeps_its_current_effect(self):
-        from mousemaster.hidpp.features.backlight import Backlight2
+        from logitechmx.hidpp.features.backlight import Backlight2
 
         endpoint = FakeBacklightEndpoint(version=1)
         feature = Backlight2(endpoint)

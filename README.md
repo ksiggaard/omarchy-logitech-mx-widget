@@ -1,4 +1,4 @@
-# Mouse Master
+# Logitech MX Widget
 
 An Omarchy bar plugin and background helper for **Logitech MX mice** (MX
 Master 4, MX Master 3, MX Anywhere 3S and other HID++ models) and **Logitech MX
@@ -7,7 +7,7 @@ through Logi Bolt/Unifying receivers and Bluetooth, and turns mice, keyboards
 and their keys into Omarchy/Hyprland controls. No Logi Options+, Solaar or
 logiops is required.
 
-![Mouse Master panel](preview.png)
+![Logitech MX Widget panel](preview.png)
 
 ## Supported devices
 
@@ -18,7 +18,7 @@ forward, the gesture button below the thumb wheel, the mode shift button
 behind the wheel, and the **Haptic Sense Panel** which is also the Actions Ring
 button. Six of those are programmable and exposed by HID++ feature `0x1B04`:
 
-| Control | HID++ CID | Default in Mouse Master |
+| Control | HID++ CID | Default in Logitech MX Widget |
 | --- | --- | --- |
 | Gesture button | `0x00C3` | Gestures: tap app launcher, up cycle layout, down minimize, left/right workspaces, hold nothing |
 | Actions Ring button (Haptic Sense Panel) | `0x01A0` | One action: Omarchy menu |
@@ -76,17 +76,17 @@ the thumb-wheel section says so on a mouse without one (MX Anywhere 3S).
 **Keyboards — MX Keys (full size), MX Keys S, MX Keys Mini, MX Mechanical, MX
 Mechanical Mini and similar MX keyboard models**
 
-Mouse Master identifies any keyboard that reports Logitech HID++ features and
+Logitech MX Widget identifies any keyboard that reports Logitech HID++ features and
 exposes only the controls that keyboard actually supports. Both full-size and
 compact layouts work from the same panel: a keyboard's form factor is shown as
 **Full size** or **Compact**, and its key list is built from the divertable
 controls its firmware reports.
 
-| Feature | HID++ | What Mouse Master does |
+| Feature | HID++ | What Logitech MX Widget does |
 | --- | --- | --- |
 | Backlight | `0x1982` (Backlight2) | On/off, Automatic (ambient light) or Manual mode, an always-visible 8-step brightness slider, save-battery-at-low-charge. Dragging brightness while Automatic is active switches straight to Manual. v3 keyboards are explicitly put in the static lighting effect so the held level is visible. Works with v1 (MX Keys original) and v3 (MX Keys S / Mini / MX Mechanical). |
 | Fn lock | `0x40A3`, `0x40A2`, `0x40A0` | One switch: F1–F12 first (inversion off) vs media/shortcut keys first. Multi-host writes address the current Easy-Switch host, including the MX Keys S firmware workaround. |
-| Key mappings | `0x1B04` | Divert individual special and standard keys and run any Mouse Master action. |
+| Key mappings | `0x1B04` | Divert individual special and standard keys and run any Logitech MX Widget action. |
 | Battery | `0x1004` or `0x1000` | Percentage and charging state, with the older Battery Status feature as a fallback for the original MX Keys. |
 | Lock keys | `0x4220` | Live indicator chips for Caps Lock, Scroll Lock, Num Lock (full-size) and Fn Lock. Unsolicited lock-state reports update the chips immediately; a health read every 8 seconds catches anything missed. |
 | Host OS mode | `0x4531` (MultiPlatform) | Shows whether the keyboard is in **Windows / Linux** or **Mac** mode, including the descriptor mapping and current platform index. When the keyboard allows software selection (MX Keys S, MX Keys Mini, MX Mechanical), the panel can switch mode or leave it on **Follow keyboard** for the keyboard's own OS-switch shortcut. |
@@ -160,8 +160,8 @@ is installed.
 
 ## Enabling and permissions
 
-The plugin is enabled on the bar as `kasper.mouse-master` and ships a headless
-`Service.qml` that keeps `bin/mouse-master daemon` alive while the shell runs.
+The plugin is enabled on the bar as `ksiggaard.logitech-mx-widget` and ships a headless
+`Service.qml` that keeps `bin/logitech-mx-widget daemon` alive while the shell runs.
 The daemon exits cleanly when the shell stops and restores every diverted
 mouse control and keyboard key.
 
@@ -169,21 +169,21 @@ HID++ access needs one udev rule. The first time the panel opens without
 access it shows **Grant access…**; pressing it runs:
 
 ```bash
-pkexec ~/.config/omarchy/plugins/kasper.mouse-master/bin/mouse-master install-udev
+pkexec ~/.config/omarchy/plugins/ksiggaard.logitech-mx-widget/bin/logitech-mx-widget install-udev
 ```
 
-and installs `/etc/udev/rules.d/70-mouse-master.rules`:
+and installs `/etc/udev/rules.d/70-logitech-mx-widget.rules`:
 
 ```udev
-ACTION=="remove", GOTO="mouse_master_end"
-SUBSYSTEM!="hidraw", GOTO="mouse_master_end"
-ATTRS{idVendor}=="046d", GOTO="mouse_master_apply"
-ATTRS{id/bustype}=="0005", GOTO="mouse_master_apply"
-KERNELS=="0005:046D:*", GOTO="mouse_master_apply"
-GOTO="mouse_master_end"
-LABEL="mouse_master_apply"
+ACTION=="remove", GOTO="logitech_mx_widget_end"
+SUBSYSTEM!="hidraw", GOTO="logitech_mx_widget_end"
+ATTRS{idVendor}=="046d", GOTO="logitech_mx_widget_apply"
+ATTRS{id/bustype}=="0005", GOTO="logitech_mx_widget_apply"
+KERNELS=="0005:046D:*", GOTO="logitech_mx_widget_apply"
+GOTO="logitech_mx_widget_end"
+LABEL="logitech_mx_widget_apply"
 TAG+="uaccess"
-LABEL="mouse_master_end"
+LABEL="logitech_mx_widget_end"
 ```
 
 This grants the active local session access to Logitech HID interfaces over
@@ -194,7 +194,7 @@ triggered immediately. If a device is still not found, unplug and replug its
 receiver or reconnect the Bluetooth device. To remove it:
 
 ```bash
-sudo rm /etc/udev/rules.d/70-mouse-master.rules
+sudo rm /etc/udev/rules.d/70-logitech-mx-widget.rules
 sudo udevadm control --reload-rules
 ```
 
@@ -239,20 +239,20 @@ patient timeout so a connected but sleeping keyboard can wake and answer.
   wheel with the mouse; entering a side zone highlights it, and releasing runs
   that zone's action. Move back to the centre for Tap. Toggle **Show gesture
   guide** under Gesture feel to hide it.
-- Every change is saved immediately to `~/.config/mouse-master/config.json`;
+- Every change is saved immediately to `~/.config/logitech-mx-widget/config.json`;
   the daemon notices the file change and re-applies it.
 - Up/down keys or `j`/`k` scroll the panel, Tab switches panels, Esc closes it.
 - The reset button at the bottom restores every default after confirmation.
   For keyboards, null overrides mean "leave the keyboard's current state
   alone", so resetting the config does not force a hardware change.
 
-State lives in `~/.local/state/mouse-master/state.json` (watched by the bar)
-and the daemon log is `~/.local/state/mouse-master/daemon.log` (rotated at
+State lives in `~/.local/state/logitech-mx-widget/state.json` (watched by the bar)
+and the daemon log is `~/.local/state/logitech-mx-widget/daemon.log` (rotated at
 256 KiB).
 
 ## Configuration
 
-`~/.config/mouse-master/config.json` is validated by the helper. Defaults:
+`~/.config/logitech-mx-widget/config.json` is validated by the helper. Defaults:
 
 ```json
 {
@@ -323,46 +323,46 @@ part to unmanaged/native behaviour.
 ## CLI and diagnostics
 
 ```bash
-bin/mouse-master snapshot          # config + daemon state + action catalog (JSON)
-bin/mouse-master status            # daemon state (JSON)
-bin/mouse-master probe             # every connected mouse/keyboard, features, live state
-bin/mouse-master rescan --wait     # ask the daemon to rescan receivers/Bluetooth now
-bin/mouse-master doctor            # rule, config, daemon, devices and command checks
-bin/mouse-master watch 10          # live mouse button/movement/thumb-wheel events
-bin/mouse-master watch 10 --keyboard
-bin/mouse-master set vertical.invert true
-bin/mouse-master set thumbwheel.mode '"actions"'
-bin/mouse-master set swapGestureRing true
-bin/mouse-master set keyboard.fnLock true
-bin/mouse-master set keyboard.osMode '"windows"'   # or "mac", or null to follow the keyboard
-bin/mouse-master set keyboard.backlight.mode '"manual"'
-bin/mouse-master set keyboard.backlight.level 4
-bin/mouse-master set keyboard.bindings.0x010A '{"id":"emoji"}'
-bin/mouse-master set keyboard.bindings.0x010A null
-bin/mouse-master reset
-bin/mouse-master daemon -v
+bin/logitech-mx-widget snapshot          # config + daemon state + action catalog (JSON)
+bin/logitech-mx-widget status            # daemon state (JSON)
+bin/logitech-mx-widget probe             # every connected mouse/keyboard, features, live state
+bin/logitech-mx-widget rescan --wait     # ask the daemon to rescan receivers/Bluetooth now
+bin/logitech-mx-widget doctor            # rule, config, daemon, devices and command checks
+bin/logitech-mx-widget watch 10          # live mouse button/movement/thumb-wheel events
+bin/logitech-mx-widget watch 10 --keyboard
+bin/logitech-mx-widget set vertical.invert true
+bin/logitech-mx-widget set thumbwheel.mode '"actions"'
+bin/logitech-mx-widget set swapGestureRing true
+bin/logitech-mx-widget set keyboard.fnLock true
+bin/logitech-mx-widget set keyboard.osMode '"windows"'   # or "mac", or null to follow the keyboard
+bin/logitech-mx-widget set keyboard.backlight.mode '"manual"'
+bin/logitech-mx-widget set keyboard.backlight.level 4
+bin/logitech-mx-widget set keyboard.bindings.0x010A '{"id":"emoji"}'
+bin/logitech-mx-widget set keyboard.bindings.0x010A null
+bin/logitech-mx-widget reset
+bin/logitech-mx-widget daemon -v
 ```
 
 From the panel or IPC:
 
 ```bash
-omarchy-shell kasper.mouse-master toggle
-omarchy-shell kasper.mouse-master open
-omarchy-shell kasper.mouse-master device hidraw5:1   # select a device pill
-omarchy-shell kasper.mouse-master select actions_ring
-omarchy-shell kasper.mouse-master scroll 5
+omarchy-shell ksiggaard.logitech-mx-widget toggle
+omarchy-shell ksiggaard.logitech-mx-widget open
+omarchy-shell ksiggaard.logitech-mx-widget device hidraw5:1   # select a device pill
+omarchy-shell ksiggaard.logitech-mx-widget select actions_ring
+omarchy-shell ksiggaard.logitech-mx-widget scroll 5
 ```
 
 Run the Python tests (standard library only):
 
 ```bash
 python3 -m unittest discover -s tests -v
-omarchy plugin validate ~/.config/omarchy/plugins/kasper.mouse-master
+omarchy plugin validate ~/.config/omarchy/plugins/ksiggaard.logitech-mx-widget
 ```
 
 ## Design notes
 
-- `lib/mousemaster/hidpp/` is the HID++ 2.0 transport and feature wrappers
+- `lib/logitechmx/hidpp/` is the HID++ 2.0 transport and feature wrappers
   (GPL-3.0-or-later, adapted from logi-tune-linux; see `NOTICE.md`), extended
   with Backlight2, Fn inversion and Battery Status for keyboards.
 - `sessions.py` runs one independent session per device, each with its own
@@ -381,7 +381,7 @@ omarchy plugin validate ~/.config/omarchy/plugins/kasper.mouse-master
   slots never stalls button input. Receiver probes allow 1.2 s per slot
   (empty slots answer immediately) so a paired sleeping keyboard has time to
   wake and answer. Manual
-  rescans request `SIGUSR1` through `mouse-master rescan [--wait]`; the state
+  rescans request `SIGUSR1` through `logitech-mx-widget rescan [--wait]`; the state
   file publishes `lastScanAt` so the panel can wait for completion and refresh
   its device pills. Configuration changes apply only to the
   affected device type, and toggling the gesture guide updates published state

@@ -11,9 +11,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from mousemaster.hidpp.constants import FeatureID
-from mousemaster.hidpp.device import HidppError, NoResponse
-from mousemaster.hidpp.features.base import Feature
+from logitechmx.hidpp.constants import FeatureID
+from logitechmx.hidpp.device import HidppError, NoResponse
+from logitechmx.hidpp.features.base import Feature
 
 _GET_CONFIG = 0x00
 _SET_CONFIG = 0x01

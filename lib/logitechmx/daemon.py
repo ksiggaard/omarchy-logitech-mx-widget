@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The Mouse Master daemon: discovers Logitech devices and runs their sessions."""
+"""The Logitech MX Widget daemon: discovers Logitech devices and runs their sessions."""
 
 from __future__ import annotations
 
@@ -15,8 +15,8 @@ import threading
 import time
 from pathlib import Path
 
-from mousemaster.actions import ActionRunner
-from mousemaster.config import (
+from logitechmx.actions import ActionRunner
+from logitechmx.config import (
     ConfigError,
     default_config,
     gesture_path,
@@ -25,12 +25,12 @@ from mousemaster.config import (
     pid_path,
     state_path,
 )
-from mousemaster.device import (
+from logitechmx.device import (
     SESSION_SOFTWARE_IDS,
     Inventory,
     discover_all,
 )
-from mousemaster.sessions import KeyboardSession, MouseSession, Recoverable
+from logitechmx.sessions import KeyboardSession, MouseSession, Recoverable
 
 logger = logging.getLogger(__name__)
 
@@ -225,7 +225,7 @@ class Daemon:
     def _config_mtime_now(self) -> int | None:
         target = self.config_file
         if target is None:
-            from mousemaster.config import config_path
+            from logitechmx.config import config_path
 
             target = config_path()
         try:
@@ -349,7 +349,7 @@ class Daemon:
                 self._scan_outcome = (inventory, error)
 
         self._scan_thread = threading.Thread(
-            target=worker, name="mouse-master-scan", daemon=True
+            target=worker, name="logitech-mx-widget-scan", daemon=True
         )
         self._scan_thread.start()
 
@@ -476,7 +476,7 @@ class Daemon:
 
     def run(self) -> int:
         if not self._acquire_lock():
-            logger.info("another Mouse Master daemon is already running")
+            logger.info("another Logitech MX Widget daemon is already running")
             return 3
 
         signal.signal(signal.SIGINT, self.request_stop)
@@ -663,7 +663,7 @@ def configure_logging(verbose: bool = False) -> None:
 def main(argv: list[str] | None = None) -> int:
     import argparse
 
-    parser = argparse.ArgumentParser(prog="mouse-master daemon")
+    parser = argparse.ArgumentParser(prog="logitech-mx-widget daemon")
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args(argv)
     configure_logging(args.verbose)

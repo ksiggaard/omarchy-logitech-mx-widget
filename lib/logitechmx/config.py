@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Configuration schema and persistence for Mouse Master."""
+"""Configuration schema and persistence for Logitech MX Widget."""
 
 from __future__ import annotations
 
@@ -143,7 +143,7 @@ def default_config() -> dict[str, Any]:
 
 def config_dir() -> Path:
     base = os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config"
-    return Path(base) / "mouse-master"
+    return Path(base) / "logitech-mx-widget"
 
 
 def config_path() -> Path:
@@ -152,7 +152,7 @@ def config_path() -> Path:
 
 def state_dir() -> Path:
     base = os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state"
-    return Path(base) / "mouse-master"
+    return Path(base) / "logitech-mx-widget"
 
 
 def state_path() -> Path:

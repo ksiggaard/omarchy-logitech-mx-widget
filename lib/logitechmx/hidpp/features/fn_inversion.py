@@ -2,7 +2,7 @@
 """Keyboard Fn inversion: 0x40A3 (multi-host), 0x40A2 and 0x40A0.
 
 Inversion on means a bare F-key performs its printed media function; inversion
-off means it sends F1-F12. Mouse Master presents this as "Fn lock (F1-F12
+off means it sends F1-F12. Logitech MX Widget presents this as "Fn lock (F1-F12
 first)", where Fn lock on == inversion off.
 """
 
@@ -10,8 +10,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from mousemaster.hidpp.constants import FeatureID
-from mousemaster.hidpp.device import Hidpp20Device, HidppError, NoResponse
+from logitechmx.hidpp.constants import FeatureID
+from logitechmx.hidpp.device import Hidpp20Device, HidppError, NoResponse
 
 MULTI_HOST = int(FeatureID.FN_INVERSION_MULTI_HOST)
 WITH_DEFAULT = int(FeatureID.FN_INVERSION_WITH_DEFAULT)
