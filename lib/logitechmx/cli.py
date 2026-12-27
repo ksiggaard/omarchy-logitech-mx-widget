@@ -36,7 +36,7 @@ from logitechmx.device import (
     open_discovered,
 )
 
-APP_VERSION = "1.7.0"
+APP_VERSION = "1.7.2"
 PLUGIN_ROOT = Path(__file__).resolve().parents[2]
 RULE_SOURCE = PLUGIN_ROOT / "assets" / "70-logitech-mx-widget.rules"
 RULE_TARGET = Path("/etc/udev/rules.d/70-logitech-mx-widget.rules")
